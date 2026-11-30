@@ -39,3 +39,19 @@ export function trackConversion(event: ConversionEvent) {
     // Analytics must never break a form.
   }
 }
+
+/**
+ * Registry-link clicks (homepage Christmas banner, 2026-11-29). The one
+ * parameter is a fixed label naming WHICH registry was clicked, never user
+ * input, so the privacy contract above holds unchanged. Same production-only
+ * behavior: without gtag this is a no-op.
+ */
+export function trackRegistryClick(registry: "christmas") {
+  try {
+    if (typeof window !== "undefined" && typeof window.gtag === "function") {
+      window.gtag("event", "registry_click", { registry });
+    }
+  } catch {
+    // Analytics must never break the page.
+  }
+}
