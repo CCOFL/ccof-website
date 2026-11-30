@@ -32,7 +32,7 @@ export default async function Home() {
   return (
     <>
       {/* Seasonal Christmas-registry bar, homepage only: renders itself
-          December 1-12, 2026 (Eastern) and removes itself after. initialShow
+          November 30 through December 12, 2026 (Eastern) and removes itself after. initialShow
           is the server-side answer at revalidation time; the component
           re-decides client-side for exact boundaries and the preview param. */}
       <ChristmasRegistryBanner initialShow={isChristmasBannerWindow()} />

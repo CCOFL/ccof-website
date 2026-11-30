@@ -9,7 +9,8 @@ import { trackRegistryClick } from "@/lib/analytics";
 
 /**
  * Slim seasonal bar above the homepage hero, linking the Christmas registry.
- * Shows itself December 1-12, 2026 (Eastern) and removes itself after.
+ * Shows itself November 30 through December 12, 2026 (Eastern) and removes
+ * itself after.
  *
  * The homepage is static with daily revalidation, so `initialShow` (computed
  * server-side at render time) keeps the steady-state HTML stable, and the

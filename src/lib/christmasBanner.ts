@@ -15,12 +15,13 @@ export const CHRISTMAS_REGISTRY = {
 } as const;
 
 /**
- * True only while the America/New_York calendar date is December 1 through
- * December 12, 2026: the banner appears at midnight Eastern on December 1
- * and is gone from midnight Eastern on December 13. Same mechanism and
- * timezone handling as isDecemberMatchWindow (decemberMatch.ts), and
- * year-pinned for the same reason: a seasonal banner must never resurrect
- * in a later year without a fresh decision.
+ * True only while the America/New_York calendar date is November 30 through
+ * December 12, 2026: the banner appears at midnight Eastern on November 30
+ * (start moved up from December 1 by founder decision, 2026-11-30) and is
+ * gone from midnight Eastern on December 13. Same mechanism and timezone
+ * handling as isDecemberMatchWindow (decemberMatch.ts), and year-pinned for
+ * the same reason: a seasonal banner must never resurrect in a later year
+ * without a fresh decision.
  */
 export function isChristmasBannerWindow(now: Date = new Date()): boolean {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -31,5 +32,9 @@ export function isChristmasBannerWindow(now: Date = new Date()): boolean {
   }).formatToParts(now);
   const get = (type: "year" | "month" | "day") =>
     Number(parts.find((p) => p.type === type)?.value);
-  return get("year") === 2026 && get("month") === 12 && get("day") <= 12;
+  return (
+    get("year") === 2026 &&
+    ((get("month") === 11 && get("day") === 30) ||
+      (get("month") === 12 && get("day") <= 12))
+  );
 }

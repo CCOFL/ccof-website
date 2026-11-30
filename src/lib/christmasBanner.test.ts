@@ -1,17 +1,22 @@
 /**
  * Boundary tests for the Christmas banner window, plus the registry click
  * event. Run with `npm test` (node --test, native TypeScript stripping,
- * zero dependencies). December dates in America/New_York are EST (UTC-5),
- * so each case is pinned via its UTC equivalent.
+ * zero dependencies). Late-November and December dates in America/New_York
+ * are EST (UTC-5), so each case is pinned via its UTC equivalent.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { isChristmasBannerWindow } from "./christmasBanner.ts";
 import { trackRegistryClick } from "./analytics.ts";
 
-test("one minute before December 1, 2026 Eastern is outside the window", () => {
-  // Nov 30 2026 23:59 ET == Dec 1 04:59 UTC
-  assert.equal(isChristmasBannerWindow(new Date("2026-12-01T04:59:00Z")), false);
+test("one minute before November 30, 2026 Eastern is outside the window", () => {
+  // Nov 29 2026 23:59 ET == Nov 30 04:59 UTC
+  assert.equal(isChristmasBannerWindow(new Date("2026-11-30T04:59:00Z")), false);
+});
+
+test("midnight Eastern on November 30, 2026 shows the banner (early start)", () => {
+  // Nov 30 2026 00:00 ET == 05:00 UTC
+  assert.equal(isChristmasBannerWindow(new Date("2026-11-30T05:00:00Z")), true);
 });
 
 test("midnight Eastern on December 1, 2026 shows the banner", () => {
