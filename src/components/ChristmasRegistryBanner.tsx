@@ -25,8 +25,10 @@ export function ChristmasRegistryBanner({
 }) {
   const [show, setShow] = useState(initialShow);
 
-  // Deferred via requestAnimationFrame (same idiom as Header.tsx) so the
-  // effect never calls setState synchronously.
+  // Deferred via setTimeout so the effect never calls setState synchronously.
+  // Deliberately NOT requestAnimationFrame: rAF does not fire in background
+  // or non-painting tabs, and this decision is load-bearing (a visitor who
+  // opens the page in a background tab must still get the banner).
   useEffect(() => {
     const decide = () => {
       let preview = false;
@@ -40,8 +42,8 @@ export function ChristmasRegistryBanner({
       }
       setShow(preview || isChristmasBannerWindow());
     };
-    const raf = requestAnimationFrame(decide);
-    return () => cancelAnimationFrame(raf);
+    const timer = setTimeout(decide, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   if (!show) return null;
