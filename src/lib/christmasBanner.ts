@@ -38,3 +38,27 @@ export function isChristmasBannerWindow(now: Date = new Date()): boolean {
       (get("month") === 12 && get("day") <= 12))
   );
 }
+
+/**
+ * True once the America/New_York calendar date is PAST December 12, 2026
+ * (the registry's last day), i.e. from midnight Eastern on December 13.
+ * Used by the November 2026 newsletter page to swap the Christmas-list card
+ * for its closed message. Unlike isChristmasBannerWindow, every LATER year
+ * also reads closed: the newsletter page is a permanent record and the 2026
+ * registry never reopens, so the closed message must hold in 2027 and
+ * beyond.
+ */
+export function isChristmasRegistryClosed(now: Date = new Date()): boolean {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(now);
+  const get = (type: "year" | "month" | "day") =>
+    Number(parts.find((p) => p.type === type)?.value);
+  const year = get("year");
+  if (year > 2026) return true;
+  if (year < 2026) return false;
+  return get("month") === 12 && get("day") >= 13;
+}
