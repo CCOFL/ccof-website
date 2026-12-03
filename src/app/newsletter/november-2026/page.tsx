@@ -62,14 +62,11 @@ export const metadata: Metadata = {
   title: "Community Newsletter, November 2026",
   description: DESCRIPTION,
   alternates: { canonical: "/newsletter/november-2026" },
-  // No custom share image (founder ruling 2026-12-03): link previews use
-  // the site's default brand card from app/opengraph-image.png, same as
-  // the September edition.
-  openGraph: {
-    title: "Community Newsletter, November 2026",
-    description: DESCRIPTION,
-    url: "/newsletter/november-2026",
-  },
+  // No openGraph block on purpose (founder ruling 2026-12-03): defining one
+  // suppresses the root app/opengraph-image.png file convention, leaving the
+  // page with no share image at all. Omitting it entirely makes link
+  // previews use the site's default brand card, exactly like the September
+  // edition.
 };
 
 const hopeBullets = [
