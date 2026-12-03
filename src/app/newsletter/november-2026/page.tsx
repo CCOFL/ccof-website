@@ -29,11 +29,12 @@ import butterflyGarden from "../../../../public/images/newsletter/2026-11/butter
  * ruling for that one sentence; Dick's is named as the gift's brand only,
  * never as a sponsor, partner, donor, or supporter). Photos are the issue's
  * own embedded images, founder-approved for the public version,
- * recompressed with EXIF/location metadata stripped; the bin photo
- * additionally has the bin's printed mailing address blurred (founder
- * direction 2026-12-02: a reader mistook it for a drop-off location).
- * Figures render from lib/impact.ts so this page, the homepage, and
- * /impact can never disagree.
+ * recompressed with EXIF/location metadata stripped. The bin photo shows
+ * the bin's printed address as photographed (founder ruling 2026-12-03:
+ * it is the public mailing address, also in the site footer); the caption
+ * carries her "*Mailing address only." note so no reader takes it for a
+ * drop-off location. Figures render from lib/impact.ts so this page, the
+ * homepage, and /impact can never disagree.
  */
 
 const launch = impactPeriods.find((p) => p.slug === "launch-to-2026-11");
@@ -157,7 +158,7 @@ export default function November2026NewsletterPage() {
           />
           <figcaption className="mt-2 text-sm italic text-muted">
             It starts with a bin in a lobby. It ends with a bag packed for one
-            child.
+            child. *Mailing address only.
           </figcaption>
         </figure>
       </Section>
