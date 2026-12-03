@@ -19,14 +19,21 @@ import butterflyGarden from "../../../../public/images/newsletter/2026-11/butter
 /*
  * The November 2026 community newsletter, published as sent (founder
  * month-end brief, 2026-12-02). Wording is verbatim from the emailed issue
- * except two web-edition deltas forced by the copy check and flagged in the
- * PR: "launders it," removed from the Many-generous-hands sentence
- * (quality-warranty ruling 2026-08-24) and "grants" -> "contributions" in
- * the thank-you paragraph (no public grant language, architecture
- * 2026-09-04). Photos are the issue's own embedded images, founder-approved
- * for the public version, recompressed with EXIF/location metadata
- * stripped. Figures render from lib/impact.ts so this page, the homepage,
- * and /impact can never disagree.
+ * except four web-edition deltas, each founder-approved 2026-12-02:
+ * "launders it," removed from the Many-generous-hands sentence
+ * (quality-warranty ruling 2026-08-24); "grants" -> "contributions" in the
+ * thank-you paragraph (no public grant language, architecture 2026-09-04);
+ * "the shelves" -> "the supply room" in the essentials card, the September
+ * edition's treatment (shelves rule); and "sporting goods gift cards" ->
+ * "Dick's Sporting Goods gift cards" in the new-shoes story (her brand-name
+ * ruling for that one sentence; Dick's is named as the gift's brand only,
+ * never as a sponsor, partner, donor, or supporter). Photos are the issue's
+ * own embedded images, founder-approved for the public version,
+ * recompressed with EXIF/location metadata stripped; the bin photo
+ * additionally has the bin's printed mailing address blurred (founder
+ * direction 2026-12-02: a reader mistook it for a drop-off location).
+ * Figures render from lib/impact.ts so this page, the homepage, and
+ * /impact can never disagree.
  */
 
 const launch = impactPeriods.find((p) => p.slug === "launch-to-2026-11");
@@ -230,7 +237,7 @@ export default function November2026NewsletterPage() {
         <p className="measure mt-3 text-base leading-relaxed text-body">
           Three children had just arrived at a children’s shelter, ages two,
           five and six. Each received a duffel bag of their own. Then a
-          neighbor’s gift of sporting goods gift cards did something
+          neighbor’s gift of Dick’s Sporting Goods gift cards did something
           wonderful. On the last day of the month, all nine children living in
           that home laced up brand-new athletic shoes, each pair in their own
           size.
@@ -467,13 +474,13 @@ export default function November2026NewsletterPage() {
               2 · Always open, always current
             </p>
             <h3 className="mt-2 text-2xl font-bold text-sage-600">
-              Stock the shelves with essentials
+              Stock the supply room with essentials
             </h3>
             <p className="measure mt-3 text-base leading-relaxed text-body">
               New underwear, socks, diapers, Pull-Ups and hygiene items go
               into nearly every bag, and they are the things we can never
               accept used. Our essentials registry always shows exactly what
-              the shelves need right now. Have gently used goods to give,
+              the supply room needs right now. Have gently used goods to give,
               especially teen sizes? Request a pickup at{" "}
               <Link
                 href="/pickup"

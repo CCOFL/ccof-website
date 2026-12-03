@@ -113,17 +113,14 @@ export const impactPeriods: ImpactPeriod[] = [
     ],
     categories: [
       { name: "September", quantity: "monthly total", pounds: 193.9 },
-      { name: "October", quantity: "monthly total", pounds: 607.9 },
+      { name: "October", quantity: "monthly total", pounds: 608.0 },
       { name: "November", quantity: "monthly total", pounds: 560.8 },
     ],
-    // The founder's month-end brief states the exact weighed total as
-    // 1,362.7, but her monthly figures (193.9 + 607.9 + 560.8) sum to
-    // 1,362.6, a 0.1 difference from independent rounding, flagged to her
-    // 2026-12-02 and awaiting her ruling. Until then this field stores the
-    // sum of the published monthly figures so the integrity check below
-    // stays strict. No page renders this decimal: the public display is
-    // the tile's "1,363", which is the correct rounding either way.
-    totalPounds: 1362.6,
+    // Monthly figures tie exactly: 193.9 + 608.0 + 560.8 = 1,362.7 (founder
+    // correction 2026-12-02: October is 608.0; the 607.9 in her month-end
+    // brief was her typo). No page renders this decimal: the public display
+    // is the tile's "1,363" per the same ruling.
+    totalPounds: 1362.7,
     // Reused verbatim from the September period (founder-approved 2026-10-27:
     // numbers and labels only, no new prose).
     whereNext:
@@ -175,9 +172,10 @@ export const impactPeriods: ImpactPeriod[] = [
     // three tiles in the order pounds, items, children; partner counts
     // appear nowhere on the site (founder ruling 2026-11-02). whereNext and
     // whyMatters reuse the approved paragraphs verbatim. Pounds were
-    // RESTATED 594.0 -> 607.9 at the November close (month-end brief,
-    // 2026-12-02): 14 pounds collected November 2 from an October drive now
-    // count with October. The restatementNote below is the disclosure, its
+    // RESTATED 594.0 -> 608.0 at the November close (month-end brief,
+    // 2026-12-02, with the founder's figure correction of the same day):
+    // 14 pounds collected November 2 from an October drive now count with
+    // October. The restatementNote below is the disclosure, its
     // sentence verbatim from the sent November newsletter's method note.
     slug: "2026-10",
     label: "October 2026",
@@ -186,17 +184,17 @@ export const impactPeriods: ImpactPeriod[] = [
     intro:
       "Every pound was weighed and recorded, and much of it reached children within weeks.",
     tiles: [
-      { value: "607.9", unit: "pounds", caption: "weighed and recorded, Month of October" },
+      { value: "608.0", unit: "pounds", caption: "weighed and recorded, Month of October" },
       { value: "499", unit: "items", caption: "delivered to partner nonprofits, many packed in a duffel bag for one child, Month of October" },
       { value: "16", unit: "children", caption: "received individual packages, Month of October" },
     ],
     // Category detail lives in the downloadable report only (founder ruling
     // 2026-10-06); the single monthly-total row keeps the build-time sum
-    // check guarding the 607.9 headline.
+    // check guarding the 608.0 headline.
     categories: [
-      { name: "October", quantity: "monthly total", pounds: 607.9 },
+      { name: "October", quantity: "monthly total", pounds: 608.0 },
     ],
-    totalPounds: 607.9,
+    totalPounds: 608.0,
     whereNext:
       "Goods are already reaching children and families. What remains is sorted for the next partner delivery and, once it opens in Martin County in 2027, The Collective Kids Closet, our nonprofit storefront program offering quality children's goods at affordable prices for all families throughout the community, with proceeds returning to the funding pool for those same 501(c)(3) partner organizations.",
     whyMatters:
@@ -247,8 +245,8 @@ export const impactPeriods: ImpactPeriod[] = [
     ],
     // Category detail lives in the downloadable report only (founder ruling
     // 2026-10-06); the single monthly-total row keeps the build-time sum
-    // check guarding the 193.9 headline, which must tie to the launch
-    // period's September row above (193.9 + 594.0 = 787.9).
+    // check guarding the 193.9 headline, which must match the launch
+    // period's September row above.
     categories: [
       { name: "September", quantity: "monthly total", pounds: 193.9 },
     ],

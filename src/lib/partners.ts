@@ -34,7 +34,16 @@ export type ServedPartner = {
   /** Written yes on file. Entries without it never render. */
   approved: boolean;
   approvedOn: string;
-  approvalSource: "MOU Section 8" | "Consent email reply";
+  approvalSource:
+    | "MOU Section 8"
+    | "Consent email reply"
+    | "Partnership application";
+  /** Record keeping only, never rendered: the signed Goods Transfer
+   *  Acknowledgment on file for this partner (document number, date). */
+  acknowledgment?: string;
+  /** Record keeping only, never rendered: the date the logo file in
+   *  /public/partners was retrieved from the partner's own site. */
+  logoRetrievedOn?: string;
   /** For a program listed as its own card: the "A program of …" line shown
    *  under the name, so the parent organization stays explicit (founder
    *  2026-11-20). */
@@ -89,6 +98,22 @@ export const SERVED_PARTNERS: readonly ServedPartner[] = [
     url: "https://hibiscuschildrenscenter.org",
   },
   {
+    // Founder brief 2026-12-02: name and logo only, no description of
+    // their work or of the children they serve. The logo is the site's
+    // published header mark at its original uploaded resolution, unaltered.
+    name: "The Hands and Feet",
+    approved: true,
+    approvedOn: "2026-10-12",
+    approvalSource: "Partnership application",
+    acknowledgment: "CCOF-GT-0022, 12/02/2026",
+    logo: {
+      src: "/partners/the-hands-and-feet.png",
+      alt: "The Hands and Feet logo",
+    },
+    logoRetrievedOn: "2026-12-02",
+    url: "https://www.thehandsandfeet.org/",
+  },
+  {
     name: "WaveCREST Shelter",
     approved: true,
     approvedOn: "2026-11-20",
@@ -119,7 +144,7 @@ export const SERVED_PARTNERS: readonly ServedPartner[] = [
 ];
 
 /** The month shown in "As of …". Update when the list changes. */
-export const SERVED_PARTNERS_AS_OF = "November 2026";
+export const SERVED_PARTNERS_AS_OF = "December 2026";
 
 export const SERVED_PARTNERS_COPY = {
   eyebrow: "Where it goes",

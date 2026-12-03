@@ -32,7 +32,7 @@ export default function ThirtyDaysOfGivingPage() {
   // monthly pounds rows, one per month since launch), then the launch
   // total, then the items tile, so the band stays four tiles as months
   // accumulate. toFixed(1) keeps the weighed pounds exactly as stated
-  // (607.9 must not display as 608). "Month of ..." labels are the
+  // (608.0 displays as 608.0, not 608). "Month of ..." labels are the
   // founder's exact wording (addendum of 2026-11-01).
   const band = [
     ...launch.categories.slice(-2).map((m) => ({
