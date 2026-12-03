@@ -7,7 +7,7 @@ import { ImpactPeriodTiles } from "@/components/ImpactPeriodTiles";
 import { LinkButton } from "@/components/Button";
 import { impactPeriods } from "@/lib/impact";
 import { isChristmasRegistryClosed } from "@/lib/christmasBanner";
-import { WALMART_REGISTRY } from "@/lib/site";
+import { WALMART_REGISTRY, WALMART_SIGNIN_NOTE } from "@/lib/site";
 import { ChristmasListCard } from "./ChristmasListCard";
 import binAndDuffels from "../../../../public/images/newsletter/2026-11/bin-and-duffels.jpg";
 import deliveryDayShoes from "../../../../public/images/newsletter/2026-11/delivery-day-shoes.jpg";
@@ -27,7 +27,11 @@ import butterflyGarden from "../../../../public/images/newsletter/2026-11/butter
  * edition's treatment (shelves rule); and "sporting goods gift cards" ->
  * "Dick's Sporting Goods gift cards" in the new-shoes story (her brand-name
  * ruling for that one sentence; Dick's is named as the gift's brand only,
- * never as a sponsor, partner, donor, or supporter). Photos are the issue's
+ * never as a sponsor, partner, donor, or supporter). A fifth delta,
+ * founder-approved 2026-12-03: the WALMART_SIGNIN_NOTE small-print line
+ * under both registry buttons, because Walmart sends signed-out visitors to
+ * a sign-in page before showing any registry; the sent issue has no such
+ * line. Photos are the issue's
  * own embedded images, founder-approved for the public version,
  * recompressed with EXIF/location metadata stripped. The bin photo shows
  * the bin's printed address as photographed (founder ruling 2026-12-03:
@@ -489,6 +493,9 @@ export default function November2026NewsletterPage() {
               <LinkButton href={WALMART_REGISTRY.href} variant="secondary">
                 Shop the essentials list
               </LinkButton>
+              <p className="mt-3 text-xs leading-relaxed text-muted">
+                {WALMART_SIGNIN_NOTE}
+              </p>
             </div>
           </div>
 

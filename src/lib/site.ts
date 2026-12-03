@@ -483,6 +483,15 @@ export const WALMART_REGISTRY = {
   href: "https://www.walmart.com/registry/RR/c6c3e14c-4359-4b93-81df-a57b2c0dfd68",
 } as const;
 
+/** Small-print line under every Walmart registry link in page copy and
+ *  cards (founder-approved 2026-12-03). Walmart sends signed-out visitors
+ *  to a sign-in page before showing any registry (verified that day on both
+ *  registries); the sign-in flow then returns them to the list, so the note
+ *  promises exactly that and nothing more. The one-line seasonal banner
+ *  stays note-free on purpose (same ruling). */
+export const WALMART_SIGNIN_NOTE =
+  "Walmart will ask you to sign in or create a free account first. The list opens right after.";
+
 /** The single donor condition request: a request CCOF makes of donors, never
  *  a promise CCOF makes about outcomes (that distinction is the entire point
  *  under the insurance binding conditions). Rendered by declinedSentence()

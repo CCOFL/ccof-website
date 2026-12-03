@@ -3,7 +3,13 @@ import Link from "next/link";
 import { Container, Eyebrow } from "@/components/Section";
 import { LinkButton } from "@/components/Button";
 import { DonationForm } from "@/components/DonationForm";
-import { ORG, FDACS_DISCLOSURE, TAX_NOTE, WALMART_REGISTRY } from "@/lib/site";
+import {
+  ORG,
+  FDACS_DISCLOSURE,
+  TAX_NOTE,
+  WALMART_REGISTRY,
+  WALMART_SIGNIN_NOTE,
+} from "@/lib/site";
 import { EVERY_GIFT_LINE, MOST_NEEDED, PAYPAL_MATCH } from "@/lib/giving";
 import { isDecemberMatchWindow } from "@/lib/decemberMatch";
 
@@ -72,6 +78,9 @@ export default async function DonatePage({
                 >
                   {WALMART_REGISTRY.label} →
                 </a>
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                {WALMART_SIGNIN_NOTE}
               </p>
             </div>
 
