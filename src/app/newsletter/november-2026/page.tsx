@@ -62,18 +62,13 @@ export const metadata: Metadata = {
   title: "Community Newsletter, November 2026",
   description: DESCRIPTION,
   alternates: { canonical: "/newsletter/november-2026" },
+  // No custom share image (founder ruling 2026-12-03): link previews use
+  // the site's default brand card from app/opengraph-image.png, same as
+  // the September edition.
   openGraph: {
     title: "Community Newsletter, November 2026",
     description: DESCRIPTION,
     url: "/newsletter/november-2026",
-    images: [
-      {
-        url: "/images/newsletter/2026-11/share.jpg",
-        width: 900,
-        height: 472,
-        alt: "Packed duffel bags beside a Collective Kids Closet donation bin",
-      },
-    ],
   },
 };
 
