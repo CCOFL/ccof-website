@@ -25,27 +25,27 @@ export const metadata: Metadata = {
  */
 export default function ThirtyDaysOfGivingPage() {
   const launch =
-    impactPeriods.find((p) => p.slug === "launch-to-2026-10") ??
+    impactPeriods.find((p) => p.slug === "launch-to-2026-11") ??
     impactPeriods[0];
-  // The one-pager's four-stat band: the two monthly figures live in the
-  // launch period's categories (they also feed the build-time sum check).
-  // toFixed(1) keeps the weighed pounds exactly as the facts sheet states
-  // them (594.0 must not display as 594). "Month of ..." labels are the
+  // The one-pager's four-stat band, evolved at the November close: the TWO
+  // MOST RECENT monthly figures (the launch period's categories are the
+  // monthly pounds rows, one per month since launch), then the launch
+  // total, then the items tile, so the band stays four tiles as months
+  // accumulate. toFixed(1) keeps the weighed pounds exactly as stated
+  // (608.0 displays as 608.0, not 608). "Month of ..." labels are the
   // founder's exact wording (addendum of 2026-11-01).
   const band = [
-    {
-      value: launch.categories[0].pounds.toFixed(1),
+    ...launch.categories.slice(-2).map((m) => ({
+      value: m.pounds.toFixed(1),
       unit: "pounds",
-      caption: `Month of ${launch.categories[0].name}, weighed`,
-    },
+      caption: `Month of ${m.name}, weighed`,
+    })),
     {
-      value: launch.categories[1].pounds.toFixed(1),
-      unit: "pounds",
-      caption: `Month of ${launch.categories[1].name}, weighed`,
-    },
-    {
-      value: launch.totalPounds.toFixed(1),
-      unit: "pounds",
+      // The total displays the founder's stated headline figure (the
+      // launch tile), never a derived decimal: see the totalPounds note in
+      // lib/impact.ts.
+      value: launch.tiles[0].value,
+      unit: launch.tiles[0].unit,
       caption: launch.tiles[0].caption,
     },
     // Items tile: index 1 since the partner-count tile was removed from the

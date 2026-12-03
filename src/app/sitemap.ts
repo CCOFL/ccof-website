@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/impact", priority: 0.7 },
     { path: "/fill-a-duffel", priority: 0.7 },
     { path: "/newsletter", priority: 0.6 },
+    { path: "/newsletter/november-2026", priority: 0.6 },
+    { path: "/newsletter/september-2026", priority: 0.5 },
     { path: "/collective-kids-closet", priority: 0.8 },
     { path: "/partner", priority: 0.7 },
     { path: "/partner-apply", priority: 0.6 },

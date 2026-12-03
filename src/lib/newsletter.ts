@@ -1,16 +1,56 @@
 /**
- * Monthly letter editions for /newsletter (web editions of the Board &
- * Community Partner Newsletter). GOVERNING POSTURE (founder ruling
- * 2026-10-06): the public web edition is GENERAL ONLY. Specific case
- * stories and partner-shared photos stay in the emailed letter to the
- * trusted circle, permanently, for partner SAFETY (shelter locations and
- * identities are protection). No facility is ever named or identifiable;
- * only CCOF-owned photos of CCOF's own people appear here.
+ * Monthly letter editions for the newsletter pages. GOVERNING POSTURE
+ * (founder ruling 2026-10-06): the public web edition is GENERAL ONLY.
+ * Specific case stories and partner-shared photos stay in the emailed
+ * letter to the trusted circle, permanently, for partner SAFETY (shelter
+ * locations and identities are protection). No facility is ever named or
+ * identifiable; only CCOF-owned photos of CCOF's own people appear here.
+ *
+ * NOVEMBER 2026 EXCEPTION (founder month-end brief, 2026-12-02): the
+ * November issue publishes as the full community newsletter at
+ * /newsletter/november-2026, wording as sent, with the founder's explicit
+ * approval of that issue's embedded photos (already cropped and blurred)
+ * and of the partner name the sent issue carries. The 2026-10-06 posture
+ * still governs anything NOT in a sent issue: no new names, no new photos.
  *
  * Web-edition deltas from the circulated PDF are flagged inline; the
- * founder approved each. Adding an edition renders a new block, newest
- * first, with no code changes.
+ * founder approved each.
  */
+
+/**
+ * Index entries for /newsletter, newest first. Each issue page lives at its
+ * own route under app/newsletter/; adding an issue is one entry here plus
+ * its page.
+ */
+export type NewsletterIssue = {
+  /** Route of the issue page (also the index card link). */
+  href: string;
+  /** Issue label, e.g. "November 2026". */
+  label: string;
+  /** The issue's headline, exactly as published. */
+  title: string;
+  /** One-line card description (index chrome, not from the sent issue). */
+  description: string;
+};
+
+export const newsletterIssues: NewsletterIssue[] = [
+  {
+    href: "/newsletter/november-2026",
+    label: "November 2026",
+    title:
+      "September showed us this could work. October showed us it could grow. November, thanks to you, showed us it can last.",
+    description:
+      "Our first 90 days, by the numbers, the stories behind them, and three ways to be part of December.",
+  },
+  {
+    href: "/newsletter/september-2026",
+    label: "September 2026",
+    title:
+      "Somewhere near us, a child is arriving somewhere new tomorrow with very little to call their own.",
+    description:
+      "Our first month in action: who we are, what we do, and what our community's generosity did in September.",
+  },
+];
 export type NewsletterEdition = {
   slug: string;
   label: string;
