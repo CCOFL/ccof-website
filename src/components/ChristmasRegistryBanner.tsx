@@ -8,16 +8,17 @@ import {
 import { trackRegistryClick } from "@/lib/analytics";
 
 /**
- * Slim seasonal bar above the homepage hero, linking the Christmas registry.
+ * Slim seasonal bar under the header on every page (rendered from the root
+ * layout; founder direction 2026-12-03), linking the Christmas registry.
  * Shows itself November 30 through December 12, 2026 (Eastern) and removes
  * itself after.
  *
- * The homepage is static with daily revalidation, so `initialShow` (computed
- * server-side at render time) keeps the steady-state HTML stable, and the
- * client effect re-decides from the visitor's clock so the banner flips at
- * the exact midnight-Eastern boundaries regardless of cache age.
+ * Pages are static (the homepage revalidates daily), so `initialShow`
+ * (computed server-side at render time) keeps the steady-state HTML stable,
+ * and the client effect re-decides from the visitor's clock so the banner
+ * flips at the exact midnight-Eastern boundaries regardless of cache age.
  * ?previewChristmasBanner=1 forces it on for deploy-preview review before
- * December; read client-side on purpose, so the page stays static.
+ * December; read client-side on purpose, so the pages stay static.
  */
 export function ChristmasRegistryBanner({
   initialShow,

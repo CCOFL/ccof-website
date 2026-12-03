@@ -14,8 +14,6 @@ import { Reveal } from "@/components/Reveal";
 import { ORG, MISSION_LEAD } from "@/lib/site";
 import { getImpactStats, impactPeriods } from "@/lib/impact";
 import { ImpactPeriodTiles } from "@/components/ImpactPeriodTiles";
-import { ChristmasRegistryBanner } from "@/components/ChristmasRegistryBanner";
-import { isChristmasBannerWindow } from "@/lib/christmasBanner";
 
 // Re-fetch the impact figures from Supabase daily (data changes quarterly).
 export const revalidate = 86400;
@@ -31,12 +29,6 @@ export default async function Home() {
   const latestImpact = impactPeriods[0];
   return (
     <>
-      {/* Seasonal Christmas-registry bar, homepage only: renders itself
-          November 30 through December 12, 2026 (Eastern) and removes itself after. initialShow
-          is the server-side answer at revalidation time; the component
-          re-decides client-side for exact boundaries and the preview param. */}
-      <ChristmasRegistryBanner initialShow={isChristmasBannerWindow()} />
-
       {/* HERO — content starts in the first viewport; one primary + one secondary CTA (brief #4/#5) */}
       <section className="relative overflow-hidden bg-cream">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:py-28">
