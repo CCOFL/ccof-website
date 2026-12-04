@@ -15,6 +15,7 @@ import {
   controlledChannelGoods,
   declinedSentence,
   WALMART_REGISTRY,
+  WALMART_SIGNIN_NOTE,
 } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -51,6 +52,9 @@ export default function GiveGoodsPage() {
             {WALMART_REGISTRY.lead} {WALMART_REGISTRY.label} →
           </a>
         </div>
+        <p className="mt-3 text-xs leading-relaxed text-muted">
+          {WALMART_SIGNIN_NOTE}
+        </p>
       </PageHero>
 
       {/* NEED NOW (founder + Cowork list, 2026-10-27): the current-needs

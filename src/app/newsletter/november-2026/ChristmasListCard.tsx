@@ -6,6 +6,7 @@ import {
   isChristmasRegistryClosed,
 } from "@/lib/christmasBanner";
 import { trackRegistryClick } from "@/lib/analytics";
+import { WALMART_SIGNIN_NOTE } from "@/lib/site";
 
 /**
  * NOW WHAT card 1 on the November 2026 newsletter page. Open state is the
@@ -13,7 +14,10 @@ import { trackRegistryClick } from "@/lib/analytics";
  * December 12, 2026, Eastern) the card swaps itself to the closed message
  * and drops the registry link, while the essentials card beside it stays
  * live. Closed-state copy is new for the web edition (flagged in the
- * 2026-12-02 PR for founder approval).
+ * 2026-12-02 PR for founder approval). The WALMART_SIGNIN_NOTE line under
+ * the button is a web-edition addition too (founder-approved 2026-12-03),
+ * recorded in the page's delta ledger; it renders only while the registry
+ * is open, since the closed state has no link to explain.
  *
  * The page is static, so `initialShow`-style server answers can be stale:
  * same mechanism as ChristmasRegistryBanner, the client re-decides from the
@@ -82,6 +86,9 @@ export function ChristmasListCard({
             >
               Shop the Christmas list
             </a>
+          </p>
+          <p className="mt-3 text-xs leading-relaxed text-muted">
+            {WALMART_SIGNIN_NOTE}
           </p>
         </>
       )}
