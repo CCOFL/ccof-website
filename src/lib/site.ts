@@ -883,6 +883,20 @@ export const PARTNER_REQUESTS = {
 } as const;
 
 /**
+ * Sitewide pre-footer strip (founder-approved wording 2026-12-05): one
+ * quiet line that carries every page's readers to the transparency page.
+ * Context for the decision: GA4 Nov 7 to Dec 4 put 41% of views on the
+ * homepage and 1.2% on /where-it-goes. The homepage is skipped on her
+ * direction (its full-size WhereItGoesTeaser section already says this),
+ * and /where-it-goes is skipped because the band would point at itself.
+ */
+export const WHERE_IT_GOES_BAND = {
+  line: "What you give reaches local children through the 501(c)(3) partners already caring for them.",
+  linkText: "See exactly where it goes",
+  href: "/where-it-goes",
+} as const;
+
+/**
  * Social channels are not live yet (pages in development). Listed as
  * "coming soon" — add an `href` to each as the accounts go live and the
  * footer will render them as real links automatically.

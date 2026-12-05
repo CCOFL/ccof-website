@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { ChristmasRegistryBanner } from "@/components/ChristmasRegistryBanner";
+import { WhereItGoesBand } from "@/components/WhereItGoesBand";
 import { isChristmasBannerWindow } from "@/lib/christmasBanner";
 
 /**
@@ -96,6 +97,10 @@ gtag('config', '${GA_ID}');`}
         <main id="main" className="flex-1">
           {children}
         </main>
+        {/* Pre-footer transparency strip on every page except the homepage
+            and /where-it-goes (founder direction 2026-12-05); the component
+            itself decides from the pathname. */}
+        <WhereItGoesBand />
         <Footer />
       </body>
     </html>
