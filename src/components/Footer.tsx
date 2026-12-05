@@ -4,6 +4,7 @@ import {
   ORG,
   NAV,
   PRIMARY_CTA,
+  SOCIAL,
   FDACS_DISCLOSURE,
   TAX_NOTE,
 } from "@/lib/site";
@@ -129,6 +130,21 @@ export function Footer() {
               <li className="text-cream/70">
                 {ORG.serviceArea}
               </li>
+              {/* Live social channels only (entries in SOCIAL with an
+                  href); href-less channels do not render. */}
+              {SOCIAL.filter((s) => s.href).map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-cream/80 transition-colors hover:text-cream"
+                  >
+                    {s.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
