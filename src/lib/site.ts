@@ -61,6 +61,11 @@ export const NAV: { label: string; href: string }[] = [
   { label: "About", href: "/about" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "Impact", href: "/impact" },
+  // Founder direction 2026-12-05: the transparency page was reachable only
+  // through the footer and in-page links, which is how the partner logos
+  // went unfound on a phone. Placed beside Impact so the pair reads as
+  // results, then proof.
+  { label: "Where It Goes", href: "/where-it-goes" },
   { label: "Collective Kids Closet", href: "/collective-kids-closet" },
   { label: "Partner With Us", href: "/partner" },
   { label: "Contact", href: "/contact" },

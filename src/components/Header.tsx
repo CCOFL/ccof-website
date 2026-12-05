@@ -46,7 +46,11 @@ export function Header() {
       >
         <Logo compact={compact} />
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+        {/* xl, not lg: with Where It Goes the row is eight items, and at
+            1024-1279 they collide with the wordmark even without the second
+            button (same geometry the xl-only note below describes), so that
+            band uses the drawer. Verified fitting at 1280 on PR #188. */}
+        <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
           {NAV.map((item) => {
             const active =
               item.href === "/"
@@ -97,7 +101,7 @@ export function Header() {
           {/* Mobile menu toggle */}
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full text-ink lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full text-ink xl:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -127,10 +131,10 @@ export function Header() {
       {/* Mobile nav panel */}
       <div
         id="mobile-nav"
-        className={`overflow-hidden border-t border-line bg-cream transition-[max-height] duration-300 lg:hidden ${
-          // Open bound must exceed 7 nav links + BOTH CTA buttons, or the
+        className={`overflow-hidden border-t border-line bg-cream transition-[max-height] duration-300 xl:hidden ${
+          // Open bound must exceed 8 nav links + BOTH CTA buttons, or the
           // bottom of the menu is clipped (max-h only caps the animation).
-          menuOpen ? "max-h-[36rem]" : "max-h-0"
+          menuOpen ? "max-h-[40rem]" : "max-h-0"
         }`}
       >
         <nav aria-label="Mobile" className="flex flex-col px-5 py-3 sm:px-8">
