@@ -80,14 +80,8 @@ export function Footer() {
                   Give Funds
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/where-it-goes"
-                  className="text-cream/80 transition-colors hover:text-cream"
-                >
-                  Where It Goes
-                </Link>
-              </li>
+              {/* Where It Goes is not repeated here: NAV carries it since
+                  2026-12-05, and NAV.map above renders every NAV entry. */}
               <li>
                 <Link
                   href="/partner-nonprofits"
