@@ -114,6 +114,23 @@ export const SERVED_PARTNERS: readonly ServedPartner[] = [
     url: "https://www.thehandsandfeet.org/",
   },
   {
+    // Founder direction 2026-12-05: name and logo only, like The Hands and
+    // Feet. The written yes is the signed partnership application
+    // ("Publicity: Yes, may name publicly"; "Logo use permitted: yes").
+    // The logo is the site's published mark at its original uploaded
+    // resolution, unaltered.
+    name: "Heart of the Hive Youth Enrichment Program",
+    approved: true,
+    approvedOn: "2026-11-04",
+    approvalSource: "Partnership application",
+    logo: {
+      src: "/partners/heart-of-the-hive-youth-enrichment-program.png",
+      alt: "Heart of the Hive Youth Enrichment Program logo",
+    },
+    logoRetrievedOn: "2026-12-05",
+    url: "https://www.heartofthehive.org",
+  },
+  {
     name: "WaveCREST Shelter",
     approved: true,
     approvedOn: "2026-11-20",
