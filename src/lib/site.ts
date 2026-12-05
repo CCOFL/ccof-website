@@ -897,12 +897,21 @@ export const WHERE_IT_GOES_BAND = {
 } as const;
 
 /**
- * Social channels are not live yet (pages in development). Listed as
- * "coming soon" — add an `href` to each as the accounts go live and the
- * footer will render them as real links automatically.
+ * Social channels. The footer and the org schema render every entry that
+ * has an href; an href-less entry is a channel that does not exist yet
+ * and renders nowhere. Instagram and LinkedIn went live in November 2026
+ * and were linked sitewide on founder direction 2026-12-05 (the Instagram
+ * URL is the one the sent November newsletter carries). No Facebook page
+ * exists, so it stays href-less.
  */
 export const SOCIAL: { label: string; href?: string }[] = [
-  { label: "Instagram" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/childrenscollectivefl",
+  },
   { label: "Facebook" },
-  { label: "LinkedIn" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/childrenscollectivefl",
+  },
 ];

@@ -1,4 +1,4 @@
-import { ORG } from "@/lib/site";
+import { ORG, SOCIAL } from "@/lib/site";
 
 /**
  * Structured data for richer search/AI results. Emits two linked nodes:
@@ -43,7 +43,11 @@ export function JsonLd() {
         value: ORG.flReg,
       },
     ],
-    sameAs: [ORG.candidProfile],
+    sameAs: [
+      ORG.candidProfile,
+      // Live social profiles (SOCIAL entries with an href).
+      ...SOCIAL.flatMap((s) => (s.href ? [s.href] : [])),
+    ],
     areaServed: {
       "@type": "AdministrativeArea",
       name: "Martin County, Florida",
