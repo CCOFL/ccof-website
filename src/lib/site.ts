@@ -83,20 +83,18 @@ export const PRIMARY_CTA = { label: "Give Goods", href: "/give-goods" } as const
 export const SECONDARY_CTA = { label: "Give Funds", href: "/donate" } as const;
 
 /**
- * Founder's Promise — short version, for the Home pull-quote where space is
- * tight (per CCOF_Founders_Promise_and_Where_It_Goes, June 2026).
+ * Founder's pull-quote for the Home page. Reframed 2026-12-06 (founder
+ * direction, her wording): the commitment to one clear, trusted path from
+ * the community's generosity to the children who need it most. The earlier
+ * quality-standard wording ("If I wouldn't give it to my child ...") lives
+ * on in FOUNDER.promisePrimary, the paste-ready master.
  */
 export const FOUNDER_QUOTE = {
-  // Rewritten 2026-08-24 (founder's wording) under the refuse-never-certify
-  // principle: states her standard and her refusal, promises no process and
-  // certifies no outcome (insurance binding condition; see the quality-
-  // warranty ticket of 2026-08-24). Do not reintroduce process verbs
+  // Refuse-never-certify guard (2026-08-24 quality-warranty ticket, an
+  // insurance binding condition) still applies: promise no process,
+  // certify no outcome. Do not reintroduce process verbs
   // (inspected/cleaned/checked) here or anywhere on the site.
-  // Middle sentence realigned 2026-10-20 (founder): present-tense goods per
-  // the locked partner definition (foster, kinship, crisis). The June-2026
-  // "proceeds ... and mentoring" framing predates the Sept-4 architecture;
-  // proceeds language belongs with the Closet, future tense, only.
-  text: "If I wouldn't give it to my child, or the children closest to my heart, we won't pass it along. What the community gives goes to the organizations already caring for local children in foster care, kinship care, or crisis. We'll show you exactly where it goes.",
+  text: "Most people want to help the children in their community, and they want their donated goods going to a great cause. That path is often unclear or not easy. We want to change that: one clear, trusted path connecting our community's generosity to the children who need it most. Powered by Community. Supporting Kids.",
   name: "Stephanie Haskins",
   title: "Founder & President",
 } as const;
@@ -112,9 +110,11 @@ export const FOUNDER = {
     "Guided by her Christian faith and a heart for children, Stephanie has spent years supporting organizations focused on foster care, family support, youth development, and community outreach. After becoming a mother to her daughter, Summer, she became even more aware of how quickly children outgrow clothing, toys, and essentials, and how many families could benefit from those same resources.",
     "That realization inspired the creation of The Children's Collective of Florida and its first program, The Collective Kids Closet. Stephanie's vision is to create a clear, trusted place where families can donate gently used children's items, shop affordable quality goods, and support programs serving children throughout Florida.",
   ],
-  // Realigned 2026-10-20 with FOUNDER_QUOTE (one promise, two lengths):
-  // Closet proceeds go future tense with the Martin County + 2027 anchor, and
-  // the circumstances are the locked three (foster, kinship, crisis). Not
+  // Realigned 2026-10-20 with the then-matching homepage quote. Since
+  // 2026-12-06 FOUNDER_QUOTE carries the path commitment instead, so this
+  // master is now the one carrier of the quality promise. Closet proceeds
+  // go future tense with the Martin County + 2027 anchor, and the
+  // circumstances are the locked three (foster, kinship, crisis). Not
   // rendered anywhere yet; this is the paste-ready master.
   promisePrimary:
     "I started The Children's Collective of Florida as a mother, not an institution. So let me make you a promise you can hold me to. If I wouldn't give it to my child, or the children closest to my heart, we won't pass it along, and nothing that reaches a Treasure Coast family will be disposable surplus. When The Collective Kids Closet opens in Martin County in 2027, its proceeds will be reinvested in our community, supporting the organizations already caring for local children in foster care, kinship care, or crisis. And we will show you where it goes. We're starting small, on purpose, because trust is built one honored donation and one well-served family at a time.",
