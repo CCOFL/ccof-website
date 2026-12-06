@@ -94,7 +94,7 @@ export const FOUNDER_QUOTE = {
   // insurance binding condition) still applies: promise no process,
   // certify no outcome. Do not reintroduce process verbs
   // (inspected/cleaned/checked) here or anywhere on the site.
-  text: "Most people want to help the children in our community, and they want their donated goods going to a great cause. That path is often unclear or not easy. We want to change that: one clear, trusted path connecting our community's generosity to the children who need it most. Powered by Community. Supporting Kids.",
+  text: "Most people want to help the children in their community, and they want their donated goods going to a great cause. That path is often unclear or not easy. We want to change that: one clear, trusted path connecting our community's generosity to the children who need it most. Powered by Community. Supporting Kids.",
   name: "Stephanie Haskins",
   title: "Founder & President",
 } as const;
