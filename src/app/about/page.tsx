@@ -27,8 +27,31 @@ export default function AboutPage() {
         intro="Serving Martin County, extending our reach to neighboring communities. Built here, building for Florida."
       />
 
-      {/* Why This Matters Here — local need (scaling/What's-Next omitted) */}
+      {/* Our Mission — official extended statement. Leads the page (founder
+          direction 2026-12-06): About answers "why do you exist" before the
+          local-need data that evidences it, per the standing lead-with-why
+          copy rule. The homepage also opens with need stats, so mission-first
+          here keeps Home → About from repeating the same genre back to back. */}
       <Section background="white">
+        <SectionHeading eyebrow="Our mission" title="Why we exist" />
+        <p className="measure mt-6 text-lg leading-relaxed text-body">
+          {MISSION}
+        </p>
+        <p className="measure mt-5 text-lg leading-relaxed text-body">
+          Our storefront program,{" "}
+          <strong className="font-semibold text-ink">
+            {ORG.storefrontProgram}
+          </strong>
+          , opens in {ORG.storefrontCity} in {ORG.storefrontLaunch}: an
+          affordable community resale program for quality kids&apos; goods for
+          all families throughout the community, with proceeds reinvested in
+          local programs that serve children.
+        </p>
+      </Section>
+
+      {/* Why This Matters Here — the local-need evidence for the mission
+          above (scaling/What's-Next omitted) */}
+      <Section background="cream">
         <SectionHeading
           eyebrow="The local need"
           title="Why this matters here"
@@ -56,24 +79,6 @@ export default function AboutPage() {
         <p className="mt-4 text-xs italic text-muted">{IMPACT_SOURCES}</p>
         <p className="measure mt-8 text-lg leading-relaxed text-body">
           {WHY_THIS_MATTERS.closing}
-        </p>
-      </Section>
-
-      {/* Our Mission — official extended statement */}
-      <Section background="cream">
-        <SectionHeading eyebrow="Our mission" title="Why we exist" />
-        <p className="measure mt-6 text-lg leading-relaxed text-body">
-          {MISSION}
-        </p>
-        <p className="measure mt-5 text-lg leading-relaxed text-body">
-          Our storefront program,{" "}
-          <strong className="font-semibold text-ink">
-            {ORG.storefrontProgram}
-          </strong>
-          , opens in {ORG.storefrontCity} in {ORG.storefrontLaunch}: an
-          affordable community resale program for quality kids&apos; goods for
-          all families throughout the community, with proceeds reinvested in
-          local programs that serve children.
         </p>
       </Section>
 
