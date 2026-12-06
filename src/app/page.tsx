@@ -186,20 +186,19 @@ export default async function Home() {
           CTA only pointed at /partner, which the main nav already carries.
           Partner inquiries route through "Partner With Us". */}
 
-      {/* FOUNDER'S PROMISE — a personal guarantee at the decision point, just
-          above the closing CTA (brief task 6: lead with why, reinforce with the
-          founder's voice lower down). Background "white" keeps the light/tint
-          alternation now that the section before it is gone. */}
-      <Section background="white">
-        <FounderQuote />
-      </Section>
-
-      {/* WHERE IT GOES teaser — transparency/trust reassurance, placed low (just
-          above the closing CTA) so it rewards an already-interested reader
-          instead of burying the more critical goods, community, and founder
-          content above it. */}
+      {/* WHERE IT GOES teaser — moved above the founder's quote on founder
+          direction 2026-12-06: the partner logos are the proof of the ask the
+          reader just scrolled past, so they follow it directly. */}
       <Section background="sage">
         <WhereItGoesTeaser />
+      </Section>
+
+      {/* FOUNDER'S PROMISE — a personal guarantee at the decision point, now
+          directly above the closing CTA (brief task 6: lead with why,
+          reinforce with the founder's voice lower down). Light background
+          sits between the sage and charcoal bands. */}
+      <Section background="white">
+        <FounderQuote />
       </Section>
 
       {/* FOLLOW OUR PROGRESS (brief §5) + closing donate CTA */}
