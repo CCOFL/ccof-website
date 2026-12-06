@@ -180,49 +180,17 @@ export default async function Home() {
         </div>
       </Section>
 
-      {/* FOUNDING PARTNERS — invite the early community builders/supporters
-          who help launch CCOF (businesses, congregations, schools, bin hosts).
-          The "programs we fund" invitation lives on the Partner page. */}
-      <Section background="white">
-        <SectionHeading
-          eyebrow="Founding Partners"
-          title="Help us build the foundation"
-          intro="Every lasting effort starts with people who believe early. Founding partners are the businesses, schools, congregations, and neighbors helping launch The Children's Collective, and there's room for you."
-        />
-        <div className="mt-10">
-          <Reveal>
-            {/* Warm invitation in place of empty logo boxes. */}
-            <div className="group mx-auto max-w-2xl rounded-3xl border border-line bg-cream p-8 text-center shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-sage-light/60 hover:shadow-card-hover sm:p-10">
-              <h3 className="text-2xl font-bold text-sage-600">
-                Want to help?
-              </h3>
-              <p className="measure mx-auto mt-3 text-base leading-relaxed text-muted">
-                This is powered by neighbors, businesses, schools, and
-                congregations choosing to show up for local kids, collectively.
-                Host a donation bin, run a goods drive, sponsor our first season,
-                or simply spread the word. There&apos;s a place for you in the
-                collective.
-              </p>
-              <div className="mt-6">
-                <LinkButton href="/partner">
-                  Become a founding partner
-                  <span
-                    aria-hidden
-                    className="transition-transform duration-200 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </LinkButton>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </Section>
+      {/* The Founding Partners invitation that sat here was retired on founder
+          direction 2026-12-06: its launch-era framing ("helping launch",
+          "sponsor our first season") no longer fits an operating org, and its
+          CTA only pointed at /partner, which the main nav already carries.
+          Partner inquiries route through "Partner With Us". */}
 
       {/* FOUNDER'S PROMISE — a personal guarantee at the decision point, just
           above the closing CTA (brief task 6: lead with why, reinforce with the
-          founder's voice lower down). */}
-      <Section background="cream">
+          founder's voice lower down). Background "white" keeps the light/tint
+          alternation now that the section before it is gone. */}
+      <Section background="white">
         <FounderQuote />
       </Section>
 
@@ -234,7 +202,7 @@ export default async function Home() {
         <WhereItGoesTeaser />
       </Section>
 
-      {/* FOLLOW OUR LAUNCH (brief §5) + closing donate CTA */}
+      {/* FOLLOW OUR PROGRESS (brief §5) + closing donate CTA */}
       <Section background="charcoal">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
