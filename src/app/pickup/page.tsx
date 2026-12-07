@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "Schedule a Goods Pickup",
   description:
-    "Kids' goods to donate anywhere in Martin County? Let us come to you. Outside Martin County? Write to us and we'll make arrangements whenever we can.",
+    "Kids' goods to donate anywhere in Martin County? Let us come to you. Outside Martin County? We can meet you in Stuart or northern Palm Beach County.",
   alternates: { canonical: "/pickup" },
 };
 
@@ -59,23 +59,27 @@ export default function PickupPage() {
 
       <Section background="white">
         <div className="mx-auto max-w-3xl">
-          {/* Founder-authored pickup copy (Fix-7 ruling, 2026-09-20).
-              Verbatim-protected: keep the question format (it makes readers
-              check themselves against the list), keep "Let us come to you",
-              and keep the two sentences separate. The town list is
-              illustrative; the COUNTY is the boundary, so never add "and
-              surrounding areas"/"neighboring communities" here (that elastic
-              phrasing lives in the identity line only). The second line is an
-              invitation, not a commitment: never harden "whenever we can"
-              into a guarantee or soften it into a refusal. */}
+          {/* Founder-authored pickup copy (Fix-7 ruling, 2026-09-20; second
+              line replaced by founder brief 2026-12-07). Verbatim-protected:
+              keep the question format (it makes readers check themselves
+              against the list), keep "Let us come to you", and keep the two
+              sentences separate. The town list is illustrative; the COUNTY is
+              the boundary, so never add "and surrounding areas"/"neighboring
+              communities" here (that elastic phrasing lives in the identity
+              line only). The 2026-12-07 brief superseded the old open-ended
+              second line ("we'll make arrangements whenever we can") after
+              one week produced three out-of-county requests we could not
+              serve: the line now states the boundary plainly and offers the
+              meet-up we actually do. */}
           <p className="measure mx-auto mb-3 text-center text-base leading-relaxed text-body">
             Are you in Palm City, Port Salerno, Jensen Beach, Hobe Sound,
             Stuart, Indiantown, or anywhere else in Martin County? Let us come
             to you.
           </p>
           <p className="measure mx-auto mb-6 text-center text-base leading-relaxed text-body">
-            Outside Martin County? Write to us and we&apos;ll make arrangements
-            whenever we can.
+            Outside Martin County? We are not able to pick up, but we would be
+            glad to meet you. Write to us and we will arrange a spot in Stuart
+            or in northern Palm Beach County near I-95.
           </p>
           <div
             id="pickup-form"

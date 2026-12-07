@@ -89,8 +89,9 @@ export function PickupRequestForm() {
     return (
       <SuccessCard title="Pickup request received.">
         Thank you! If you are in Martin County, we&apos;ll reply to your email
-        to confirm a time that works. Outside Martin County? We&apos;ll make
-        arrangements whenever we can. Pickups run as volunteer capacity allows.
+        to confirm a time that works. Outside Martin County? We can meet you
+        in Stuart or northern Palm Beach County. Pickups run as volunteer
+        capacity allows.
       </SuccessCard>
     );
   }
@@ -134,6 +135,7 @@ export function PickupRequestForm() {
         value={values.pickupArea}
         onChange={(v) => update("pickupArea", v)}
         placeholder="City or neighborhood, e.g. Palm City"
+        hint="We pick up in Martin County. Outside the county, we can arrange a meet-up."
       />
       <TextArea
         id="items"

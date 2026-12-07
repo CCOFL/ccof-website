@@ -460,13 +460,18 @@ export function storeMarqueeGoods(): string[] {
 /** The single decline sentence, rendered from ACCEPTED_GOODS.declined with
  *  transforms 1 and 2. Byte-identical wherever it appears. "Please give" is
  *  deliberate: this is the one sentence that tells someone no, and it should
- *  still sound like a person. No rationale is published. */
+ *  still sound like a person. No rationale is published. The breast milk
+ *  sentence was added by founder brief 2026-12-07 (a donor offered it; we
+ *  do not accept it and the site had never said so); it stands apart from
+ *  the used-donations list because it is declined in any condition, so it
+ *  never belongs in ACCEPTED_GOODS.declined. The formula line elsewhere
+ *  ("new, sealed, unexpired") is unaffected: formula is still accepted. */
 export function declinedSentence(): string {
   const items = ACCEPTED_GOODS.declined.map((d) =>
     d.toLowerCase().replace(/ & /g, " and "),
   );
   const list = `${items.slice(0, -1).join(", ")}, or ${items[items.length - 1]}`;
-  return `We cannot accept ${list} as used donations. ${SEALED_MATTRESS_EXCEPTION} ${DONOR_CONDITION_REQUEST}`;
+  return `We cannot accept ${list} as used donations. We also cannot accept breast milk. ${SEALED_MATTRESS_EXCEPTION} ${DONOR_CONDITION_REQUEST}`;
 }
 
 /** The one exception to the decline list (Public Facts Sheet §4, founder
