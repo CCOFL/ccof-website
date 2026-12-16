@@ -158,28 +158,25 @@ export const SERVED_PARTNERS: readonly ServedPartner[] = [
     description:
       "The Child Advocacy Center provides a safe, supportive environment where children who have experienced abuse or neglect can share their stories and begin healing.",
   },
-  // HOLD (founder brief 2026-12-15): Communities Connected for Kids. The
-  // signed Goods Transfer Acknowledgments CCOF-GT-0025 and CCOF-GT-0026
-  // (12/08/2026) commit CCOF to not naming this partner publicly without
-  // their written permission, and this file's rule above forbids pending
-  // names here. So this entry stays commented out, and this branch stays
-  // UNPUSHED, until their written yes is on file. To activate: fill in
-  // approvedOn and approvalSource from the written yes, uncomment, push.
-  // The logo file (/partners/communities-connected-for-kids.png, 512x175,
-  // retrieved 2026-12-15 from cckids.net) is already in place.
-  // {
-  //   name: "Communities Connected for Kids",
-  //   approved: true,
-  //   approvedOn: "",
-  //   approvalSource: "Consent email reply",
-  //   acknowledgment: "CCOF-GT-0025 / CCOF-GT-0026, 12/08/2026",
-  //   logo: {
-  //     src: "/partners/communities-connected-for-kids.png",
-  //     alt: "Communities Connected for Kids logo",
-  //   },
-  //   logoRetrievedOn: "2026-12-15",
-  //   url: "https://cckids.net/",
-  // },
+  {
+    // Written yes 2026-10-30: CCKids' email reply to our 10/23 ask to
+    // "list CCKids and CHS on our website as organizations we support":
+    // "You can absolutely list us as agencies you support." Our 10/23 note
+    // set one condition, a completed first delivery; satisfied by the
+    // signed acknowledgments below. NAME-ONLY on purpose: the written yes
+    // covers listing, and this file records approvals granularly, so the
+    // logo does not render until CCKids approves logo use. The logo file
+    // (/partners/communities-connected-for-kids.png, their published mark,
+    // retrieved 2026-12-15) is staged for that moment; to activate it, add
+    // the logo field per the schema above.
+    name: "Communities Connected for Kids",
+    approved: true,
+    approvedOn: "2026-10-30",
+    approvalSource: "Consent email reply",
+    acknowledgment: "CCOF-GT-0025 / CCOF-GT-0026, 12/08/2026",
+    logoRetrievedOn: "2026-12-15",
+    url: "https://cckids.net/",
+  },
 ];
 
 /** The month shown in "As of …". Update when the list changes. */
