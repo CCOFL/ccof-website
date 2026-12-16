@@ -55,6 +55,21 @@ export async function POST(request: Request) {
       // Hosted Checkout collects the email and (when enabled in the Dashboard)
       // sends an emailed receipt automatically.
       billing_address_collection: "auto",
+      // Optional self-reported attribution (business drives, bin hosts,
+      // corporate givers). The webhook stores it on the money_donations row;
+      // the donor of record and the receipt are unchanged.
+      custom_fields: [
+        {
+          key: "organization",
+          label: {
+            type: "custom",
+            custom: "Business or organization (optional)",
+          },
+          type: "text",
+          optional: true,
+          text: { maximum_length: 120 },
+        },
+      ],
       line_items: [
         {
           quantity: 1,

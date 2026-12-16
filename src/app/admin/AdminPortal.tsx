@@ -131,6 +131,7 @@ type MoneyDonationRow = {
   id: string;
   received_at: string;
   donor_name: string | null;
+  organization: string | null;
   donor_email: string;
   amount_cents: number;
   currency: string;
@@ -207,6 +208,7 @@ export function AdminPortal() {
   // "Record an offline gift" form (cash/check, or a card payment that
   // predates the webhook). Server route re-verifies the admin JWT.
   const [giftName, setGiftName] = useState("");
+  const [giftOrg, setGiftOrg] = useState("");
   const [giftEmail, setGiftEmail] = useState("");
   const [giftAmount, setGiftAmount] = useState("");
   const [giftMethod, setGiftMethod] = useState("cash");
@@ -264,6 +266,7 @@ export function AdminPortal() {
         },
         body: JSON.stringify({
           donorName: giftName,
+          organization: giftOrg,
           donorEmail: giftEmail,
           amount: Number(giftAmount),
           method: giftMethod,
@@ -290,6 +293,7 @@ export function AdminPortal() {
           }.`,
         );
         setGiftName("");
+        setGiftOrg("");
         setGiftEmail("");
         setGiftAmount("");
         setGiftDate("");
@@ -413,7 +417,7 @@ export function AdminPortal() {
       supabase
         .from("money_donations")
         .select(
-          "id, received_at, donor_name, donor_email, amount_cents, currency, method, frequency, receipt_number, receipt_sent_at"
+          "id, received_at, donor_name, organization, donor_email, amount_cents, currency, method, frequency, receipt_number, receipt_sent_at"
         )
         .order("received_at", { ascending: false })
         .limit(100),
@@ -616,6 +620,14 @@ export function AdminPortal() {
                   </td>
                   <td className="px-4 py-3 font-medium">
                     {r.donor_name || "(no name)"}
+                    {r.organization && (
+                      <>
+                        <br />
+                        <span className="font-normal text-sage-700">
+                          via {r.organization}
+                        </span>
+                      </>
+                    )}
                     <br />
                     <span className="font-normal text-muted">
                       {r.donor_email}
@@ -691,6 +703,22 @@ export function AdminPortal() {
                 type="text"
                 value={giftName}
                 onChange={(e) => setGiftName(e.target.value)}
+                className="min-h-[44px] w-full rounded-xl border border-line bg-white px-4 py-2.5 text-ink focus:border-sage focus:outline-none"
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="gift-org"
+                className="mb-1.5 block text-sm font-medium text-ink"
+              >
+                Business or organization (optional)
+              </label>
+              <input
+                id="gift-org"
+                type="text"
+                maxLength={120}
+                value={giftOrg}
+                onChange={(e) => setGiftOrg(e.target.value)}
                 className="min-h-[44px] w-full rounded-xl border border-line bg-white px-4 py-2.5 text-ink focus:border-sage focus:outline-none"
               />
             </div>
