@@ -163,17 +163,19 @@ export const SERVED_PARTNERS: readonly ServedPartner[] = [
     // "list CCKids and CHS on our website as organizations we support":
     // "You can absolutely list us as agencies you support." Our 10/23 note
     // set one condition, a completed first delivery; satisfied by the
-    // signed acknowledgments below. NAME-ONLY on purpose: the written yes
-    // covers listing, and this file records approvals granularly, so the
-    // logo does not render until CCKids approves logo use. The logo file
-    // (/partners/communities-connected-for-kids.png, their published mark,
-    // retrieved 2026-12-15) is staged for that moment; to activate it, add
-    // the logo field per the schema above.
+    // signed acknowledgments below. Logo: founder ruling 2026-12-15 that
+    // the listing consent covers the site's standard partner presentation,
+    // logo included. The file is their published mark from cckids.net,
+    // unaltered; if they send a preferred file, swap it in place.
     name: "Communities Connected for Kids",
     approved: true,
     approvedOn: "2026-10-30",
     approvalSource: "Consent email reply",
     acknowledgment: "CCOF-GT-0025 / CCOF-GT-0026, 12/08/2026",
+    logo: {
+      src: "/partners/communities-connected-for-kids.png",
+      alt: "Communities Connected for Kids logo",
+    },
     logoRetrievedOn: "2026-12-15",
     url: "https://cckids.net/",
   },
