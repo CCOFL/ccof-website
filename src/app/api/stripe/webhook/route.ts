@@ -56,6 +56,12 @@ export async function POST(request: Request) {
         }
         const result = await saveMoneyDonation({
           donorName: session.customer_details?.name || undefined,
+          // Optional "Business or organization" custom field from the hosted
+          // checkout page. Renewal invoices carry no custom fields, so a
+          // monthly gift's attribution lives on this signup row.
+          organization:
+            session.custom_fields?.find((f) => f.key === "organization")?.text
+              ?.value || undefined,
           donorEmail: email,
           amountCents: amount,
           currency: session.currency || "usd",

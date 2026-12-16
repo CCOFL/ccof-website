@@ -785,6 +785,8 @@ export async function saveGoodsDonation(d: GoodsDonation) {
 
 export type MoneyDonation = {
   donorName?: string;
+  /** Self-reported business/organization attribution; never the donor of record. */
+  organization?: string;
   donorEmail: string;
   amountCents: number;
   currency?: string; // ISO code, default usd
@@ -927,9 +929,10 @@ export async function saveMoneyDonation(
 
   let stored = false;
   if (supabase) {
-    const { error } = await supabase.from("money_donations").insert({
+    const row = {
       received_at: receivedAt.toISOString(),
       donor_name: d.donorName || null,
+      organization: d.organization || null,
       donor_email: d.donorEmail,
       amount_cents: d.amountCents,
       currency: (d.currency || "usd").toLowerCase(),
@@ -940,7 +943,17 @@ export async function saveMoneyDonation(
       stripe_invoice_id: d.stripeInvoiceId || null,
       receipt_number: receiptNumber,
       receipt_sent_at: receipt.delivered ? new Date().toISOString() : null,
-    });
+    };
+    let { error } = await supabase.from("money_donations").insert(row);
+    if (error && (error.code === "42703" || error.code === "PGRST204")) {
+      // The organization column isn't deployed yet (migration 0016): record
+      // the payment without it rather than lose the row.
+      const { organization: _omit, ...withoutOrganization } = row;
+      void _omit;
+      ({ error } = await supabase
+        .from("money_donations")
+        .insert(withoutOrganization));
+    }
     if (error && error.code === "23505") {
       // Lost a race with a concurrent webhook retry: the payment is already
       // recorded under an earlier receipt number.
@@ -974,6 +987,7 @@ export async function saveMoneyDonation(
                 : "receipt email skipped by choice (acknowledged manually)"
           })`,
           `Donor: ${d.donorName || "(no name)"}`,
+          ...(d.organization ? [`Organization: ${d.organization}`] : []),
           `Email: ${d.donorEmail}`,
           `Amount: ${formatMoneyAmount(d.amountCents, d.currency)}`,
           `Method: ${MONEY_METHOD_LABELS[d.method]}`,

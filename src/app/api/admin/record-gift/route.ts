@@ -50,6 +50,7 @@ export async function POST(request: Request) {
 
   let body: {
     donorName?: unknown;
+    organization?: unknown;
     donorEmail?: unknown;
     amount?: unknown;
     method?: unknown;
@@ -64,6 +65,10 @@ export async function POST(request: Request) {
 
   const donorName =
     typeof body.donorName === "string" ? body.donorName.trim() : "";
+  const organization =
+    typeof body.organization === "string"
+      ? body.organization.trim().slice(0, 120)
+      : "";
   const donorEmail =
     typeof body.donorEmail === "string" ? body.donorEmail.trim() : "";
   const amountDollars =
@@ -117,6 +122,7 @@ export async function POST(request: Request) {
 
   const gift: MoneyDonation = {
     donorName: donorName || undefined,
+    organization: organization || undefined,
     donorEmail,
     amountCents: Math.round(amountDollars * 100),
     method: method as MoneyDonation["method"],
