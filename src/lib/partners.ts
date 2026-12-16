@@ -158,6 +158,25 @@ export const SERVED_PARTNERS: readonly ServedPartner[] = [
     description:
       "The Child Advocacy Center provides a safe, supportive environment where children who have experienced abuse or neglect can share their stories and begin healing.",
   },
+  {
+    // Written yes 2026-10-30: CCKids' email reply to our 10/23 ask to
+    // "list CCKids and CHS on our website as organizations we support":
+    // "You can absolutely list us as agencies you support." Our 10/23 note
+    // set one condition, a completed first delivery; satisfied by the
+    // signed acknowledgments below. NAME-ONLY on purpose: the written yes
+    // covers listing, and this file records approvals granularly, so the
+    // logo does not render until CCKids approves logo use. The logo file
+    // (/partners/communities-connected-for-kids.png, their published mark,
+    // retrieved 2026-12-15) is staged for that moment; to activate it, add
+    // the logo field per the schema above.
+    name: "Communities Connected for Kids",
+    approved: true,
+    approvedOn: "2026-10-30",
+    approvalSource: "Consent email reply",
+    acknowledgment: "CCOF-GT-0025 / CCOF-GT-0026, 12/08/2026",
+    logoRetrievedOn: "2026-12-15",
+    url: "https://cckids.net/",
+  },
 ];
 
 /** The month shown in "As of …". Update when the list changes. */
