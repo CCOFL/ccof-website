@@ -41,15 +41,30 @@ export function trackConversion(event: ConversionEvent) {
 }
 
 /**
- * Registry-link clicks (homepage Christmas banner, 2026-11-29). The one
- * parameter is a fixed label naming WHICH registry was clicked, never user
+ * Registry-link clicks (Christmas banner 2026-11-29; extended to the Everyday
+ * Essentials placements, founder scope decision 2026-12-27: every registry
+ * link fires, so the GA4 number means "all registry clicks"). Both parameters
+ * are fixed labels naming WHICH registry and WHERE the link lives, never user
  * input, so the privacy contract above holds unchanged. Same production-only
- * behavior: without gtag this is a no-op.
+ * behavior: without gtag this is a no-op. `placement` is optional so the
+ * pre-existing "christmas" call sites (newsletter archive) stay as shipped.
  */
-export function trackRegistryClick(registry: "christmas") {
+export type RegistryPlacement =
+  | "banner" // site-wide Everyday Essentials bar under the header
+  | "donate-card" // /donate left-column goods card
+  | "ways-to-give" // /donate Ways to Give section, Purchase essentials card
+  | "give-goods"; // /give-goods hero
+
+export function trackRegistryClick(
+  registry: "christmas" | "everyday",
+  placement?: RegistryPlacement,
+) {
   try {
     if (typeof window !== "undefined" && typeof window.gtag === "function") {
-      window.gtag("event", "registry_click", { registry });
+      window.gtag("event", "registry_click", {
+        registry,
+        ...(placement ? { placement } : {}),
+      });
     }
   } catch {
     // Analytics must never break the page.

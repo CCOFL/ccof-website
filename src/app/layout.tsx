@@ -6,9 +6,8 @@ import { ORG } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
-import { ChristmasRegistryBanner } from "@/components/ChristmasRegistryBanner";
+import { EverydayRegistryBanner } from "@/components/EverydayRegistryBanner";
 import { WhereItGoesBand } from "@/components/WhereItGoesBand";
-import { isChristmasBannerWindow } from "@/lib/christmasBanner";
 
 /**
  * GA4 measurement id (public by design). Set in Netlify's PRODUCTION context
@@ -87,13 +86,12 @@ gtag('config', '${GA_ID}');`}
           </>
         )}
         <Header />
-        {/* Seasonal Christmas-registry bar on every page (founder direction
-            2026-12-03), under the header and above the content. Renders
-            itself November 30 through December 12, 2026 (Eastern) and
-            removes itself after; initialShow is the server-side answer at
-            build time, and the component re-decides client-side for exact
-            boundaries and the preview param. */}
-        <ChristmasRegistryBanner initialShow={isChristmasBannerWindow()} />
+        {/* Standing Everyday Essentials registry bar on every public page
+            (founder brief 2026-12-27), in the slot the seasonal Christmas
+            bar held through December 12, 2026: under the header, above the
+            content. Always on, no date window; the component itself skips
+            /admin. */}
+        <EverydayRegistryBanner />
         <main id="main" className="flex-1">
           {children}
         </main>

@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, Eyebrow } from "@/components/Section";
+import { SectionHeading } from "@/components/PageHero";
 import { LinkButton } from "@/components/Button";
 import { DonationForm } from "@/components/DonationForm";
+import { TrackedRegistryLink } from "@/components/TrackedRegistryLink";
 import {
   ORG,
   FDACS_DISCLOSURE,
   TAX_NOTE,
   WALMART_REGISTRY,
   WALMART_SIGNIN_NOTE,
+  WAYS_TO_GIVE,
 } from "@/lib/site";
 import { EVERY_GIFT_LINE, MOST_NEEDED, PAYPAL_MATCH } from "@/lib/giving";
 import { isDecemberMatchWindow } from "@/lib/decemberMatch";
@@ -70,14 +73,13 @@ export default async function DonatePage({
               </div>
               <p className="mt-4 text-sm text-ink/90">
                 {WALMART_REGISTRY.lead}{" "}
-                <a
+                <TrackedRegistryLink
                   href={WALMART_REGISTRY.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  placement="donate-card"
                   className="font-semibold text-sage-600 underline-offset-4 hover:underline"
                 >
                   {WALMART_REGISTRY.label} →
-                </a>
+                </TrackedRegistryLink>
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-muted">
                 {WALMART_SIGNIN_NOTE}
@@ -203,6 +205,76 @@ export default async function DonatePage({
             <div className="mt-6 space-y-3 text-xs leading-relaxed text-muted">
               <p>{TAX_NOTE}</p>
               <p>{FDACS_DISCLOSURE}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Ways to Give (founder brief 2026-12-27): full width below the
+            two-column block, so the working donation form above is untouched.
+            The brief's closing line is not rendered here because it is
+            already on this page verbatim: EVERY_GIFT_LINE inside the Make
+            your gift card (the brief's own "only if this sentence is not
+            already on the page" condition). */}
+        <div className="mt-16 sm:mt-20">
+          <SectionHeading
+            eyebrow={WAYS_TO_GIVE.eyebrow}
+            title={WAYS_TO_GIVE.heading}
+          />
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+            <div className="rounded-2xl border border-sage/30 bg-sage/5 p-6 shadow-card">
+              <h3 className="text-lg font-bold text-sage-600">
+                {WAYS_TO_GIVE.purchase.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/90">
+                {WAYS_TO_GIVE.purchase.body}
+              </p>
+              <p className="mt-4 text-sm">
+                <TrackedRegistryLink
+                  href={WALMART_REGISTRY.href}
+                  placement="ways-to-give"
+                  className="font-semibold text-sage-600 underline-offset-4 hover:underline"
+                >
+                  {WAYS_TO_GIVE.purchase.linkText} →
+                </TrackedRegistryLink>
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                {WALMART_SIGNIN_NOTE}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-sage/30 bg-sage/5 p-6 shadow-card">
+              <h3 className="text-lg font-bold text-sage-600">
+                {WAYS_TO_GIVE.funds.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/90">
+                {WAYS_TO_GIVE.funds.body}
+              </p>
+              <p className="mt-4 text-sm">
+                <a
+                  href={WAYS_TO_GIVE.funds.href}
+                  className="font-semibold text-sage-600 underline-offset-4 hover:underline"
+                >
+                  {WAYS_TO_GIVE.funds.linkText}
+                </a>
+              </p>
+            </div>
+            <div className="rounded-2xl border border-sage/30 bg-sage/5 p-6 shadow-card">
+              <h3 className="text-lg font-bold text-sage-600">
+                {WAYS_TO_GIVE.goods.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/90">
+                {WAYS_TO_GIVE.goods.body}
+              </p>
+              <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                {WAYS_TO_GIVE.goods.links.map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="font-semibold text-sage-600 underline-offset-4 hover:underline"
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+              </p>
             </div>
           </div>
         </div>
