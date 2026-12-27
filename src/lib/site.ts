@@ -485,8 +485,9 @@ export const SEALED_MATTRESS_EXCEPTION =
   "New, factory-sealed crib and toddler mattresses purchased new for The Children's Collective of Florida may be accepted.";
 
 /** Walmart Spark Good registry ("Everyday Essentials for Local Children").
- *  One link, rendered on /give-goods and /donate. Amazon is not listed yet
- *  (founder, 2026-11-19). */
+ *  THE single source of the registry URL: rendered on /give-goods, /donate,
+ *  and the site-wide EverydayRegistryBanner (founder brief 2026-12-27).
+ *  Amazon is not listed yet (founder, 2026-11-19). */
 export const WALMART_REGISTRY = {
   lead: "Prefer to give an item?",
   label: "Shop our Walmart registry",
@@ -501,6 +502,47 @@ export const WALMART_REGISTRY = {
  *  stays note-free on purpose (same ruling). */
 export const WALMART_SIGNIN_NOTE =
   "Walmart will ask you to sign in or create a free account first. The list opens right after.";
+
+/** Site-wide Everyday Essentials bar under the header (founder brief
+ *  2026-12-27, copy verbatim). Always on, no date window; renders as
+ *  `message` + one space + `linkText` + " →", linking WALMART_REGISTRY.href.
+ *  Deliberately free of WALMART_SIGNIN_NOTE (founder ruling 2026-12-03). */
+export const EVERYDAY_REGISTRY_BANNER = {
+  message:
+    "New socks, underwear and hygiene items can't come from a donation bin.",
+  linkText: "Shop our Everyday Essentials list",
+  ariaLabel:
+    "Shop our Everyday Essentials list on Walmart (opens in a new tab)",
+} as const;
+
+/** "Ways to give" section on /donate, below the two-column block (founder
+ *  brief 2026-12-27, copy verbatim). Three paths: purchase new essentials
+ *  via the registry, give funds (the #give-funds form on the same page),
+ *  give goods or host a bin. The brief's closing line is NOT stored here:
+ *  it is EVERY_GIFT_LINE (giving.ts), already rendered on the page. */
+export const WAYS_TO_GIVE = {
+  eyebrow: "Ways to Give",
+  heading: "Find your way to give",
+  purchase: {
+    title: "Purchase essentials",
+    body: "Some things have to be given new: underwear, socks, diapers and hygiene items. Choose from our Everyday Essentials list at Walmart and your gift ships straight to us.",
+    linkText: "Shop our Everyday Essentials list",
+  },
+  funds: {
+    title: "Give funds",
+    body: "Support the mission and help us grow. Your gift purchases what cannot be donated and builds the operation that carries our community's generosity to the organizations caring for local children.",
+    linkText: "Give funds",
+    href: "#give-funds",
+  },
+  goods: {
+    title: "Give goods or host a bin",
+    body: "Give the quality clothing, shoes, books and gear your children have outgrown. Or host a donation bin so your neighbors, coworkers or congregation can give too.",
+    links: [
+      { label: "Give goods", href: "/give-goods" },
+      { label: "Host a bin", href: "/host-a-bin" },
+    ],
+  },
+} as const;
 
 /** The single donor condition request: a request CCOF makes of donors, never
  *  a promise CCOF makes about outcomes (that distinction is the entire point

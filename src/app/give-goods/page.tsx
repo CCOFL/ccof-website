@@ -6,6 +6,7 @@ import { LinkButton } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { SustainabilityCallout } from "@/components/SustainabilityCallout";
 import { GoodsList } from "@/components/GoodsList";
+import { TrackedRegistryLink } from "@/components/TrackedRegistryLink";
 import {
   GIVE_GOODS,
   FDACS_DISCLOSURE,
@@ -43,14 +44,13 @@ export default function GiveGoodsPage() {
           >
             Prefer to give funds? →
           </Link>
-          <a
+          <TrackedRegistryLink
             href={WALMART_REGISTRY.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            placement="give-goods"
             className="text-sm font-semibold text-sage-600 underline-offset-4 hover:underline"
           >
             {WALMART_REGISTRY.lead} {WALMART_REGISTRY.label} →
-          </a>
+          </TrackedRegistryLink>
         </div>
         <p className="mt-3 text-xs leading-relaxed text-muted">
           {WALMART_SIGNIN_NOTE}
