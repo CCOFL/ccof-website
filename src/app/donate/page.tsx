@@ -13,8 +13,7 @@ import {
   WALMART_SIGNIN_NOTE,
   WAYS_TO_GIVE,
 } from "@/lib/site";
-import { EVERY_GIFT_LINE, MOST_NEEDED, PAYPAL_MATCH } from "@/lib/giving";
-import { isDecemberMatchWindow } from "@/lib/decemberMatch";
+import { EVERY_GIFT_LINE, MOST_NEEDED } from "@/lib/giving";
 
 export const metadata: Metadata = {
   title: "Donate",
@@ -27,12 +26,9 @@ export const metadata: Metadata = {
 export default async function DonatePage({
   searchParams,
 }: {
-  searchParams: Promise<{ canceled?: string; previewMatchNote?: string }>;
+  searchParams: Promise<{ canceled?: string }>;
 }) {
-  const { canceled, previewMatchNote } = await searchParams;
-  // ?previewMatchNote=1 exists so the founder can review the December card on
-  // a deploy preview before December; the copy is truthful whenever shown.
-  const showMatchNote = isDecemberMatchWindow() || previewMatchNote === "1";
+  const { canceled } = await searchParams;
 
   return (
     <section className="bg-cream">
@@ -166,40 +162,6 @@ export default async function DonatePage({
                 </Link>
               </p>
             </div>
-
-            {/* December 2026 PayPal match note: self-gating (decemberMatch.ts
-                keeps it to December 2026 Eastern), and deliberately OUTSIDE
-                the Stripe card above, because gifts made on this page are not
-                part of PayPal's match. */}
-            {showMatchNote && (
-              <div className="mt-6 rounded-2xl border border-sage/30 bg-sage/5 p-6 shadow-card">
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-coral-deep">
-                  {PAYPAL_MATCH.heading}
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-ink/90">
-                  {PAYPAL_MATCH.bodyBeforeTerms}
-                  <a
-                    href={PAYPAL_MATCH.termsHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-sage-600 underline-offset-4 hover:underline"
-                  >
-                    {PAYPAL_MATCH.termsLinkText}
-                  </a>
-                  {PAYPAL_MATCH.bodyAfterTerms}
-                </p>
-                <p className="mt-4 text-sm">
-                  <a
-                    href={PAYPAL_MATCH.ctaHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-sage-600 underline-offset-4 hover:underline"
-                  >
-                    {PAYPAL_MATCH.ctaText} →
-                  </a>
-                </p>
-              </div>
-            )}
 
             {/* Required legal disclosures (brief §1) */}
             <div className="mt-6 space-y-3 text-xs leading-relaxed text-muted">
