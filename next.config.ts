@@ -24,6 +24,19 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // The bin-host search ad SHOWS this path to searchers: its display
+        // URL is childrenscollectivefl.org/host-a-bin/martin-county, where
+        // "martin-county" is a cosmetic display path (the ad's real final
+        // URL is /host-a-bin, campaign record 2026-10-28). Display paths
+        // are cosmetic to Google but real to people: anyone who typed the
+        // advertised address hit a 404 until this redirect. Exact match on
+        // purpose: if a real Martin County page is ever built, delete this
+        // redirect in the same PR.
+        source: "/host-a-bin/martin-county",
+        destination: "/host-a-bin",
+        permanent: true,
+      },
+      {
         // Stable QR address for the NEED NOW list (founder, 2026-10-27):
         // printed codes point here and never go stale if the section moves.
         source: "/needs",
