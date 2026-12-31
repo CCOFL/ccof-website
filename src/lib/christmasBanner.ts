@@ -18,10 +18,9 @@ export const CHRISTMAS_REGISTRY = {
  * True only while the America/New_York calendar date is November 30 through
  * December 12, 2026: the banner appears at midnight Eastern on November 30
  * (start moved up from December 1 by founder decision, 2026-11-30) and is
- * gone from midnight Eastern on December 13. Same mechanism and timezone
- * handling as isDecemberMatchWindow (decemberMatch.ts), and year-pinned for
- * the same reason: a seasonal banner must never resurrect in a later year
- * without a fresh decision.
+ * gone from midnight Eastern on December 13. Year-pinned on purpose: a
+ * seasonal banner must never resurrect in a later year without a fresh
+ * decision.
  */
 export function isChristmasBannerWindow(now: Date = new Date()): boolean {
   const parts = new Intl.DateTimeFormat("en-US", {
