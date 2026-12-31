@@ -7,8 +7,10 @@ import { ImpactPeriodTiles } from "@/components/ImpactPeriodTiles";
 import { LinkButton } from "@/components/Button";
 import { impactPeriods } from "@/lib/impact";
 import { isChristmasRegistryClosed } from "@/lib/christmasBanner";
+import { isPaveTheWayClosed } from "@/lib/paveTheWay";
 import { WALMART_REGISTRY, WALMART_SIGNIN_NOTE } from "@/lib/site";
 import { ChristmasListCard } from "./ChristmasListCard";
+import { PaveTheWayCard } from "./PaveTheWayCard";
 import binAndDuffels from "../../../../public/images/newsletter/2026-11/bin-and-duffels.jpg";
 import deliveryDayShoes from "../../../../public/images/newsletter/2026-11/delivery-day-shoes.jpg";
 import heartOfTheHiveHandoff from "../../../../public/images/newsletter/2026-11/heart-of-the-hive-handoff.jpg";
@@ -438,23 +440,7 @@ export default function November2026NewsletterPage() {
           that keeps showing up. You are the reason for every number in this
           letter.
         </p>
-        <div className="mt-10 rounded-3xl border border-sage/30 bg-white p-7 shadow-card sm:p-8">
-          <h3 className="text-xl font-bold text-sage-600">
-            It is not too late to give.
-          </h3>
-          <p className="measure mt-3 text-base leading-relaxed text-body">
-            Pave the Way is open through December 31. We are a young
-            organization, and every gift matters here in a way you can see.
-            Twenty-five dollars covers the new essentials for one child’s bag.
-            Every gift, at every size, extends the path from our community’s
-            generosity to the kids who need it most.
-          </p>
-          <div className="mt-6">
-            <LinkButton href="/donate">
-              Give at ChildrensCollectiveFL.org/donate
-            </LinkButton>
-          </div>
-        </div>
+        <PaveTheWayCard initialClosed={isPaveTheWayClosed()} />
       </Section>
 
       {/* NOW WHAT */}
