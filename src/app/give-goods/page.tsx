@@ -7,6 +7,8 @@ import { Reveal } from "@/components/Reveal";
 import { SustainabilityCallout } from "@/components/SustainabilityCallout";
 import { GoodsList } from "@/components/GoodsList";
 import { TrackedRegistryLink } from "@/components/TrackedRegistryLink";
+import { SeasonalLine } from "./SeasonalLine";
+import { isPostHolidayWindow } from "@/lib/postHolidayWindow";
 import {
   GIVE_GOODS,
   FDACS_DISCLOSURE,
@@ -34,6 +36,7 @@ export default function GiveGoodsPage() {
         title={GIVE_GOODS.title}
         intro={GIVE_GOODS.intro}
       >
+        <SeasonalLine initialShown={isPostHolidayWindow()} />
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <LinkButton href="/pickup" size="lg">
             Schedule a pickup
