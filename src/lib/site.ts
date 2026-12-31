@@ -504,12 +504,15 @@ export const WALMART_SIGNIN_NOTE =
   "Walmart will ask you to sign in or create a free account first. The list opens right after.";
 
 /** Site-wide Everyday Essentials bar under the header (founder brief
- *  2026-12-27, copy verbatim). Always on, no date window; renders as
- *  `message` + one space + `linkText` + " →", linking WALMART_REGISTRY.href.
- *  Deliberately free of WALMART_SIGNIN_NOTE (founder ruling 2026-12-03). */
+ *  2026-12-27, copy verbatim; message revised by founder 2026-12-30:
+ *  "are rarely found" replaced "can't come from", because new essentials
+ *  CAN be dropped in a bin, they just rarely are, and the banner must not
+ *  overclaim). Always on, no date window; renders as `message` + one space
+ *  + `linkText` + " →", linking WALMART_REGISTRY.href. Deliberately free
+ *  of WALMART_SIGNIN_NOTE (founder ruling 2026-12-03). */
 export const EVERYDAY_REGISTRY_BANNER = {
   message:
-    "New socks, underwear and hygiene items can't come from a donation bin.",
+    "New socks, underwear and hygiene items are rarely found in a donation bin.",
   linkText: "Shop our Everyday Essentials list",
   ariaLabel:
     "Shop our Everyday Essentials list on Walmart (opens in a new tab)",
